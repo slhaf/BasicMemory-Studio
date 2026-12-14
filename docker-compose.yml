@@ -1,9 +1,9 @@
 services:
   basic-memory-studio:
+    image: ghcr.io/slhaf/basicmemory-studio:latest
     build:
       context: .
       dockerfile: Dockerfile
-    image: basic-memory-studio:latest
     container_name: basic-memory-studio
     restart: unless-stopped
     ports:

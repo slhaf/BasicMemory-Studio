@@ -2,6 +2,7 @@
   "name": "basic-memory-studio",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "description": "Self-hosted web workbench for Basic Memory over MCP Streamable HTTP",
   "type": "module",
   "workspaces": [

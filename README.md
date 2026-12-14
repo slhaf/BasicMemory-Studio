@@ -74,6 +74,27 @@ BM_TEST_MCP_URL=http://127.0.0.1:8330/mcp npm test
 
 ## Docker Deployment
 
+### Using the Prebuilt GHCR Image
+
+```bash
+docker compose pull
+docker compose up -d
+```
+
+Or run directly with `docker run`:
+
+```bash
+docker run -d \
+  --name basic-memory-studio \
+  --restart unless-stopped \
+  -p 127.0.0.1:3840:3840 \
+  -v studio_data:/data \
+  --add-host=host.docker.internal:host-gateway \
+  ghcr.io/slhaf/basicmemory-studio:latest
+```
+
+### Building Locally from Source
+
 ```bash
 docker compose up -d --build
 ```
@@ -100,3 +121,12 @@ If Basic Memory runs on the Docker host, you can reach it from inside the contai
 | `STUDIO_ACCESS_TOKEN` | unset | Optional shared secret enabling Studio login gate on `/api/*`. |
 | `STUDIO_COOKIE_SECURE` | `false` | Set `true` when served over HTTPS. |
 | `STUDIO_CORS_ORIGINS` | unset | Optional comma-separated list of allowed CORS origins. |
+
+## License
+
+Basic Memory Studio is licensed under the **GNU Affero General Public License v3.0** (`SPDX-License-Identifier: AGPL-3.0-only`). See [LICENSE](LICENSE) for the full text.
+
+- Source code is open for free use, modification, and redistribution under AGPL-3.0-only.
+- If you modify this software and run it as a network service accessible to users, you must make the corresponding source code of your modified version available under AGPL-3.0-only.
+- Contributor copyright notices and third-party dependency license notices must be preserved.
+

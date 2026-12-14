@@ -18,6 +18,12 @@ RUN npm run build
 
 FROM node:22-alpine AS runner
 WORKDIR /app
+
+LABEL org.opencontainers.image.title="Basic Memory Studio" \
+      org.opencontainers.image.description="Self-hosted web workbench for Basic Memory over MCP Streamable HTTP" \
+      org.opencontainers.image.source="https://github.com/slhaf/BasicMemory-Studio" \
+      org.opencontainers.image.licenses="AGPL-3.0-only"
+
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=3840
