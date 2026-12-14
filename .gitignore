@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.local
+.env.*.local
+data/
+*.tsbuildinfo
+.DS_Store
+.audit/
+todo.md
+decisions.tsv

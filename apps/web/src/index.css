@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --parchment-canvas: #ffffff;
+  --parchment-rail: #f7f8fa;
+  --parchment-elevated: #ffffff;
+  --parchment-inset: #f1f3f6;
+  --parchment-hover: rgba(15, 23, 42, 0.045);
+  --parchment-active: rgba(79, 70, 229, 0.09);
+
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-bg-strong: rgba(255, 255, 255, 0.94);
+
+  --ink-primary: #111318;
+  --ink-secondary: #475061;
+  --ink-tertiary: #737d8f;
+  --ink-muted: #9aa3b2;
+
+  --hairline: rgba(15, 23, 42, 0.075);
+  --hairline-strong: rgba(15, 23, 42, 0.13);
+
+  --vermilion: #4f46e5;
+  --vermilion-hover: #4338ca;
+  --vermilion-soft: rgba(79, 70, 229, 0.1);
+
+  --sage: #059669;
+  --sage-soft: rgba(5, 150, 105, 0.1);
+  --amber: #d97706;
+  --amber-soft: rgba(217, 119, 6, 0.11);
+  --crimson: #e11d48;
+  --crimson-soft: rgba(225, 29, 72, 0.1);
+  --cobalt: #0284c7;
+  --cobalt-soft: rgba(2, 132, 199, 0.1);
+
+  --shadow-subtle:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  --shadow-popover:
+    0 0 0 1px rgba(15, 23, 42, 0.06),
+    0 8px 24px -4px rgba(15, 23, 42, 0.09),
+    0 2px 6px -1px rgba(15, 23, 42, 0.05);
+
+  --font-sans: 'Inter', 'IBM Plex Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  color-scheme: dark;
+  --parchment-canvas: #0c0d10;
+  --parchment-rail: #12141a;
+  --parchment-elevated: #181b23;
+  --parchment-inset: #08090c;
+  --parchment-hover: rgba(255, 255, 255, 0.055);
+  --parchment-active: rgba(99, 102, 241, 0.16);
+
+  --glass-bg: rgba(18, 20, 26, 0.82);
+  --glass-bg-strong: rgba(24, 27, 35, 0.94);
+
+  --ink-primary: #f3f4f6;
+  --ink-secondary: #b4bcc9;
+  --ink-tertiary: #7f8798;
+  --ink-muted: #525969;
+
+  --hairline: rgba(255, 255, 255, 0.075);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
+
+  --vermilion: #6366f1;
+  --vermilion-hover: #818cf8;
+  --vermilion-soft: rgba(99, 102, 241, 0.17);
+
+  --sage: #34d399;
+  --sage-soft: rgba(52, 211, 153, 0.15);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.15);
+  --crimson: #fb7185;
+  --crimson-soft: rgba(251, 113, 133, 0.15);
+  --cobalt: #38bdf8;
+  --cobalt-soft: rgba(56, 189, 248, 0.15);
+
+  --shadow-subtle:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-popover:
+    0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 16px 40px -6px rgba(0, 0, 0, 0.6);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--parchment-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre,
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Markdown reading typography */
+.bm-prose {
+  color: var(--ink-primary);
+  line-height: 1.75;
+  font-size: 14.5px;
+  max-width: 74ch;
+  text-wrap: pretty;
+}
+
+.bm-prose h1 {
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin: 0 0 0.75em;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--hairline);
+  text-wrap: balance;
+}
+
+.bm-prose h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  margin: 1.65em 0 0.55em;
+  text-wrap: balance;
+}
+
+.bm-prose h3 {
+  font-size: 15.5px;
+  font-weight: 600;
+  margin: 1.3em 0 0.45em;
+}
+
+.bm-prose p {
+  margin: 0.7em 0;
+}
+
+.bm-prose ul,
+.bm-prose ol {
+  margin: 0.6em 0;
+  padding-left: 1.45em;
+}
+
+.bm-prose li {
+  margin: 0.28em 0;
+}
+
+.bm-prose blockquote {
+  margin: 1em 0;
+  padding: 0.55em 1em;
+  border-left: 3px solid var(--vermilion);
+  background: var(--parchment-rail);
+  color: var(--ink-secondary);
+  border-radius: 0 8px 8px 0;
+}
+
+.bm-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: var(--parchment-inset);
+  padding: 0.14em 0.42em;
+  border-radius: 5px;
+  border: 1px solid var(--hairline);
+}
+
+.bm-prose pre {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  background: var(--parchment-inset);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.bm-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 13px;
+}
+
+.bm-prose th,
+.bm-prose td {
+  border: 1px solid var(--hairline);
+  padding: 7px 11px;
+  text-align: left;
+}
+
+.bm-prose th {
+  background: var(--parchment-rail);
+  font-weight: 600;
+}
+
+.bm-prose a {
+  color: var(--vermilion);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(79, 70, 229, 0.35);
+}
+
+.bm-prose a:hover {
+  text-decoration-color: var(--vermilion);
+}
+
+.bm-wikilink {
+  color: var(--vermilion);
+  background: var(--vermilion-soft);
+  padding: 0.08em 0.45em;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  font-size: inherit;
+  font-family: inherit;
+  transition: background-color 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.bm-wikilink:hover {
+  background: rgba(79, 70, 229, 0.18);
+}
+
+/* CodeMirror workbench integration */
+.cm-editor {
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--parchment-canvas);
+  color: var(--ink-primary);
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-scroller {
+  font-family: var(--font-mono) !important;
+  line-height: 1.68 !important;
+}
+
+.cm-gutters {
+  background: var(--parchment-rail) !important;
+  border-right: 1px solid var(--hairline) !important;
+  color: var(--ink-muted) !important;
+}
+
+.cm-activeLineGutter,
+.cm-activeLine {
+  background: var(--parchment-hover) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

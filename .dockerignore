@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/build
+data/
+.git
+.env
+.env.*
+!.env.example
+.audit
+todo.md
+decisions.tsv
+*.log
+**/*.tsbuildinfo

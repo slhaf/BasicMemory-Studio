@@ -1,0 +1,29 @@
+{
+  "name": "basic-memory-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted web workbench for Basic Memory over MCP Streamable HTTP",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm run dev -w @bms/server\" \"npm run dev -w @bms/web\"",
+    "build": "npm run build -w @bms/shared && npm run build -w @bms/bm-adapter && npm run build -w @bms/server && npm run build -w @bms/web",
+    "typecheck": "npm run build -w @bms/shared && npm run build -w @bms/bm-adapter && npm run typecheck -w @bms/server && npm run typecheck -w @bms/web",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "node apps/server/dist/index.js"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

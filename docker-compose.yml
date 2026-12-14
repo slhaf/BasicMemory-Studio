@@ -1,0 +1,29 @@
+services:
+  basic-memory-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: basic-memory-studio:latest
+    container_name: basic-memory-studio
+    restart: unless-stopped
+    ports:
+      # Bound to loopback by default for private self-hosting.
+      # Change to "3840:3840" only when STUDIO_ACCESS_TOKEN or an authenticated reverse proxy is configured.
+      - "127.0.0.1:3840:3840"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3840"
+      DATA_DIR: "/data"
+      # Recommended whenever accessible outside localhost:
+      # STUDIO_ACCESS_TOKEN: "change-me-to-a-long-random-secret"
+      # Optional fixed 64-hex key for encrypting saved MCP credentials:
+      # STUDIO_MASTER_KEY: ""
+      # Set true when served over HTTPS behind a reverse proxy:
+      # STUDIO_COOKIE_SECURE: "false"
+    volumes:
+      - studio_data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  studio_data:
